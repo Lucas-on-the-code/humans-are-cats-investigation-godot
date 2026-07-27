@@ -1,0 +1,188 @@
+[gd_scene load_steps=2 format=3 uid="uid://cmainmenu01"]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_script"]
+
+[node name="MainMenu" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_script")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.08, 0.95)
+
+[node name="Panel" type="Panel" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -280.0
+offset_right = 500.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Control/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="Label" parent="Control/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.85, 0.98, 1)
+text = "CAT_NET / ENDLESS CASE      RUN_01"
+horizontal_alignment = 1
+
+[node name="HBox" type="HBoxContainer" parent="Control/Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="LeftInfoBox" type="VBoxContainer" parent="Control/Panel/VBox/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Control/Panel/VBox/HBox/LeftInfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "猫化行动 (人类是猫调查)"
+
+[node name="Subtitle" type="Label" parent="Control/Panel/VBox/HBox/LeftInfoBox"]
+layout_mode = 2
+text = "城市异常扩散中。进入无尽调查，收集数据、躲避危险、把人类猫化真相带回来。"
+autowrap_mode = 2
+
+[node name="ControlsLabel" type="Label" parent="Control/Panel/VBox/HBox/LeftInfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.8, 0.85, 1)
+text = "[A/D] 移动  |  [空格/W] 跳跃  |  [S] 滑行\n[Shift/K] 冲刺  |  [J] 探测  |  [E] 互动"
+
+[node name="AuthBtn" type="Button" parent="Control/Panel/VBox/HBox/LeftInfoBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = " 登录 / 注册账号 "
+
+[node name="StartBtn" type="Button" parent="Control/Panel/VBox/HBox/LeftInfoBox"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = " 开始调查 "
+
+[node name="LeaderboardBox" type="VBoxContainer" parent="Control/Panel/VBox/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxHead" type="HBoxContainer" parent="Control/Panel/VBox/HBox/LeaderboardBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/Panel/VBox/HBox/LeaderboardBox/HBoxHead"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+text = "全球 TOP 50 排行榜"
+
+[node name="RefreshBtn" type="Button" parent="Control/Panel/VBox/HBox/LeaderboardBox/HBoxHead"]
+layout_mode = 2
+text = " 刷新 "
+
+[node name="Tree" type="Tree" parent="Control/Panel/VBox/HBox/LeaderboardBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AuthModal" type="Control" parent="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control/AuthModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Panel" type="Panel" parent="Control/AuthModal"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -140.0
+offset_right = 180.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Control/AuthModal/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Control/AuthModal/Panel/VBox"]
+layout_mode = 2
+text = "账号登录 / 注册"
+horizontal_alignment = 1
+
+[node name="UsernameInput" type="LineEdit" parent="Control/AuthModal/Panel/VBox"]
+layout_mode = 2
+placeholder_text = "输入用户名"
+
+[node name="PasswordInput" type="LineEdit" parent="Control/AuthModal/Panel/VBox"]
+layout_mode = 2
+placeholder_text = "输入密码"
+secret = true
+
+[node name="StatusLabel" type="Label" parent="Control/AuthModal/Panel/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="SubmitBtn" type="Button" parent="Control/AuthModal/Panel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = " 提交 "
+
+[node name="CloseBtn" type="Button" parent="Control/AuthModal/Panel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = " 关闭 "
+
+[connection signal="pressed" from="Control/Panel/VBox/HBox/LeftInfoBox/AuthBtn" to="." method="_on_auth_btn_pressed"]
+[connection signal="pressed" from="Control/Panel/VBox/HBox/LeftInfoBox/StartBtn" to="." method="_on_start_btn_pressed"]
+[connection signal="pressed" from="Control/Panel/VBox/HBox/LeaderboardBox/HBoxHead/RefreshBtn" to="." method="_on_refresh_btn_pressed"]
+[connection signal="pressed" from="Control/AuthModal/Panel/VBox/SubmitBtn" to="." method="_on_login_submit_pressed"]
+[connection signal="pressed" from="Control/AuthModal/Panel/VBox/CloseBtn" to="." method="_on_auth_close_pressed"]

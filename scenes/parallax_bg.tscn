@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=3 uid="uid://cparallaxbg01"]
+
+[ext_resource type="Script" path="res://scripts/parallax_bg.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://tex_sky" path="res://assets/scene/sky.png" id="2_sky"]
+[ext_resource type="Texture2D" uid="uid://tex_cloud" path="res://assets/scene/cloud.png" id="3_cloud"]
+[ext_resource type="Texture2D" uid="uid://tex_farhouse" path="res://assets/scene/farHouse.png" id="4_farhouse"]
+[ext_resource type="Texture2D" uid="uid://tex_midhouse" path="res://assets/scene/midHouse.png" id="5_midhouse"]
+[ext_resource type="Texture2D" uid="uid://tex_house" path="res://assets/scene/house.png" id="6_house"]
+[ext_resource type="Texture2D" uid="uid://tex_lamp" path="res://assets/scene/lamp.png" id="7_lamp"]
+[ext_resource type="Texture2D" uid="uid://tex_tree" path="res://assets/scene/tree.png" id="8_tree"]
+[ext_resource type="Texture2D" uid="uid://tex_sidewalk" path="res://assets/scene/sidewalk.png" id="9_sidewalk"]
+
+[node name="ParallaxBackground" type="ParallaxBackground"]
+script = ExtResource("1_script")
+
+[node name="SkyLayer" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="SkyLayer"]
+scale = Vector2(0.465116, 0.465116)
+texture = ExtResource("2_sky")
+centered = false
+
+[node name="CloudLayer" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.1, 0)
+motion_mirroring = Vector2(5037, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="CloudLayer"]
+scale = Vector2(0.465116, 0.465116)
+texture = ExtResource("3_cloud")
+centered = false
+
+[node name="FarHouseLayer" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.2, 0)
+motion_mirroring = Vector2(5037, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="FarHouseLayer"]
+scale = Vector2(0.465116, 0.465116)
+texture = ExtResource("4_farhouse")
+centered = false
+
+[node name="MidHouseLayer" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.4, 0)
+motion_mirroring = Vector2(5037, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="MidHouseLayer"]
+scale = Vector2(0.465116, 0.465116)
+texture = ExtResource("5_midhouse")
+centered = false
+
+[node name="HouseLayer" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.6, 0)
+motion_mirroring = Vector2(5037, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="HouseLayer"]
+scale = Vector2(0.465116, 0.465116)
+texture = ExtResource("6_house")
+centered = false
+
+[node name="LampLayer" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.85, 0)
+motion_mirroring = Vector2(5037, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="LampLayer"]
+scale = Vector2(0.465116, 0.465116)
+texture = ExtResource("7_lamp")
+centered = false
+
+[node name="TreeLayer" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.95, 0)
+motion_mirroring = Vector2(5037, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="TreeLayer"]
+scale = Vector2(0.465116, 0.465116)
+texture = ExtResource("8_tree")
+centered = false
+
+[node name="SidewalkLayer" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(1, 0)
+motion_mirroring = Vector2(5037, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="SidewalkLayer"]
+position = Vector2(0, 520)
+scale = Vector2(2.79, 0.77)
+texture = ExtResource("9_sidewalk")
+centered = false

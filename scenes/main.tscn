@@ -1,0 +1,51 @@
+[gd_scene load_steps=10 format=3 uid="uid://cmain0000001"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cparallaxbg01" path="res://scenes/parallax_bg.tscn" id="2_bg"]
+[ext_resource type="PackedScene" uid="uid://cplayer001" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/level/procedural_generator.gd" id="4_gen"]
+[ext_resource type="PackedScene" uid="uid://chud001" path="res://scenes/ui/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" uid="uid://cintrolyrics01" path="res://scenes/ui/intro_lyrics.tscn" id="6_lyrics"]
+[ext_resource type="PackedScene" uid="uid://cmainmenu01" path="res://scenes/ui/main_menu.tscn" id="7_menu"]
+[ext_resource type="PackedScene" uid="uid://cmikuchat01" path="res://scenes/ui/miku_chat.tscn" id="8_chat"]
+[ext_resource type="PackedScene" uid="uid://cgameover01" path="res://scenes/ui/game_over_dialog.tscn" id="9_gameover"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("2_bg")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+limit_top = 0
+limit_bottom = 720
+position_smoothing_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(209, 210)
+
+[node name="ProceduralGenerator" type="Node2D" parent="."]
+script = ExtResource("4_gen")
+player_path = NodePath("../Player")
+
+[node name="TreePromptLabel" type="Label" parent="."]
+visible = false
+offset_right = 260.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.52, 0.94, 0.67, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "🍃 [ 按 空格 / 跳跃键 从树上跳下 ] 🍃"
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="IntroLyrics" parent="." instance=ExtResource("6_lyrics")]
+
+[node name="MainMenu" parent="." instance=ExtResource("7_menu")]
+visible = false
+
+[node name="MikuChat" parent="." instance=ExtResource("8_chat")]
+visible = false
+
+[node name="GameOverDialog" parent="." instance=ExtResource("9_gameover")]
+visible = false

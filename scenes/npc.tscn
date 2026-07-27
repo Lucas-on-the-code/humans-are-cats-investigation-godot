@@ -1,0 +1,96 @@
+[gd_scene load_steps=18 format=3 uid="uid://cnpc001"]
+
+[ext_resource type="Script" path="res://scripts/entities/npc.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://tex_npc0" path="res://assets/sprites/npc/npc_0.png" id="2_n0"]
+[ext_resource type="Texture2D" uid="uid://tex_npc1" path="res://assets/sprites/npc/npc_1.png" id="3_n1"]
+[ext_resource type="Texture2D" uid="uid://tex_npc2" path="res://assets/sprites/npc/npc_2.png" id="4_n2"]
+[ext_resource type="Texture2D" uid="uid://tex_npc3" path="res://assets/sprites/npc/npc_3.png" id="5_n3"]
+[ext_resource type="Texture2D" uid="uid://tex_npcv2_0" path="res://assets/sprites/npc_v2/npc_v2_0.png" id="6_v0"]
+[ext_resource type="Texture2D" uid="uid://tex_npcv2_1" path="res://assets/sprites/npc_v2/npc_v2_1.png" id="7_v1"]
+[ext_resource type="Texture2D" uid="uid://tex_npcv2_2" path="res://assets/sprites/npc_v2/npc_v2_2.png" id="8_v2"]
+[ext_resource type="Texture2D" uid="uid://tex_npcv2_3" path="res://assets/sprites/npc_v2/npc_v2_3.png" id="9_v3"]
+[ext_resource type="Texture2D" uid="uid://tex_npcv2_4" path="res://assets/sprites/npc_v2/npc_v2_4.png" id="10_v4"]
+[ext_resource type="Texture2D" uid="uid://tex_npcv2_5" path="res://assets/sprites/npc_v2/npc_v2_5.png" id="11_v5"]
+[ext_resource type="Texture2D" uid="uid://tex_npcv2_6" path="res://assets/sprites/npc_v2/npc_v2_6.png" id="12_v6"]
+[ext_resource type="Texture2D" uid="uid://tex_npcv2_7" path="res://assets/sprites/npc_v2/npc_v2_7.png" id="13_v7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_npc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_n0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_n1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_n2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_n3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_v0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_v1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_v2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_v3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_v4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_v5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_v6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_v7")
+}],
+"loop": true,
+"name": &"cat_scanned",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_v0")
+}],
+"loop": true,
+"name": &"miku",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(40, 70)
+
+[node name="NPC" type="CharacterBody2D"]
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_npc")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_npc")
+
+[node name="VisionArea" type="Area2D" parent="."]
+
+[node name="VisionPolygon" type="Polygon2D" parent="VisionArea"]
+color = Color(1, 0.2, 0.2, 0.25)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="VisionArea"]
+
+[connection signal="body_entered" from="VisionArea" to="." method="_on_vision_area_body_entered"]
+[connection signal="body_exited" from="VisionArea" to="." method="_on_vision_area_body_exited"]

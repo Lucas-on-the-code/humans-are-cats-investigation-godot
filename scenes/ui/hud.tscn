@@ -1,0 +1,216 @@
+[gd_scene load_steps=2 format=3 uid="uid://chud001"]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_script"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="TopContainer" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 60.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="TopContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TopContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HPLabel" type="Label" parent="TopContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "HP:"
+
+[node name="HPBar" type="ProgressBar" parent="TopContainer/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+
+[node name="PanicLabel" type="Label" parent="TopContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "恐慌:"
+
+[node name="PanicBar" type="ProgressBar" parent="TopContainer/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="EvidenceLabel" type="Label" parent="TopContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "证据: 0/3"
+
+[node name="DistanceLabel" type="Label" parent="TopContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "距离: 0m"
+
+[node name="ScoreLabel" type="Label" parent="TopContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "得分: 0"
+
+[node name="ComboLabel" type="Label" parent="TopContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "Combo x1.0"
+
+[node name="SettingsBtn" type="Button" parent="TopContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = " 设置 ⚙️ "
+
+[node name="TouchOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftBtn" type="Button" parent="TouchOverlay"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -140.0
+offset_right = 130.0
+offset_bottom = -40.0
+grow_vertical = 0
+text = "◄ ◄"
+
+[node name="RightBtn" type="Button" parent="TouchOverlay"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 150.0
+offset_top = -140.0
+offset_right = 250.0
+offset_bottom = -40.0
+grow_vertical = 0
+text = "► ►"
+
+[node name="JumpBtn" type="Button" parent="TouchOverlay"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -140.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "跳跃"
+
+[node name="DashBtn" type="Button" parent="TouchOverlay"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -140.0
+offset_right = -160.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "冲刺"
+
+[node name="ScanBtn" type="Button" parent="TouchOverlay"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -260.0
+offset_right = -40.0
+offset_bottom = -160.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "扫描"
+
+[node name="SettingsModal" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="SettingsModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="Panel" parent="SettingsModal"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="SettingsModal/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="SettingsModal/Panel/VBox"]
+layout_mode = 2
+text = "游戏设置"
+horizontal_alignment = 1
+
+[node name="TouchToggleCheckBox" type="CheckBox" parent="SettingsModal/Panel/VBox"]
+layout_mode = 2
+text = "开启移动端虚拟触控按键"
+
+[node name="LangOption" type="OptionButton" parent="SettingsModal/Panel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="CloseBtn" type="Button" parent="SettingsModal/Panel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = " 关闭 "
+
+[connection signal="pressed" from="TopContainer/MarginContainer/HBoxContainer/SettingsBtn" to="." method="_on_settings_btn_pressed"]
+[connection signal="button_down" from="TouchOverlay/LeftBtn" to="." method="_on_left_btn_down"]
+[connection signal="button_up" from="TouchOverlay/LeftBtn" to="." method="_on_left_btn_up"]
+[connection signal="button_down" from="TouchOverlay/RightBtn" to="." method="_on_right_btn_down"]
+[connection signal="button_up" from="TouchOverlay/RightBtn" to="." method="_on_right_btn_up"]
+[connection signal="pressed" from="TouchOverlay/JumpBtn" to="." method="_on_jump_btn_pressed"]
+[connection signal="pressed" from="TouchOverlay/DashBtn" to="." method="_on_dash_btn_pressed"]
+[connection signal="pressed" from="TouchOverlay/ScanBtn" to="." method="_on_scan_btn_pressed"]
+[connection signal="toggled" from="SettingsModal/Panel/VBox/TouchToggleCheckBox" to="." method="_on_touch_toggle_check_toggled"]
+[connection signal="pressed" from="SettingsModal/Panel/VBox/CloseBtn" to="." method="_on_settings_close_pressed"]
