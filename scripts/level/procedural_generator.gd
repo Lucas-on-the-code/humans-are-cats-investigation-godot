@@ -14,7 +14,7 @@ var item_scene = preload("res://scenes/item.tscn")
 var hazard_scene = preload("res://scenes/hazard.tscn")
 var car_scene = preload("res://scenes/rideable_car.tscn")
 
-const GROUND_Y: float = 530.0
+const GROUND_Y: float = 636.0
 var traffic_timer: float = 0.0
 
 func _ready() -> void:

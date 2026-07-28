@@ -75,6 +75,8 @@ animations = [{
 size = Vector2(40, 70)
 
 [node name="NPC" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
 script = ExtResource("1_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -86,6 +88,8 @@ autoplay = "default"
 shape = SubResource("RectangleShape2D_npc")
 
 [node name="VisionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
 
 [node name="VisionPolygon" type="Polygon2D" parent="VisionArea"]
 color = Color(1, 0.2, 0.2, 0.25)

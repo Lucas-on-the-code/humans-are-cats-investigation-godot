@@ -43,7 +43,7 @@ func _ready() -> void:
 	reset_to_tree_canopy()
 
 func reset_to_tree_canopy() -> void:
-	global_position = Vector2(209, 175)
+	global_position = Vector2(209, 250)
 	velocity = Vector2.ZERO
 	is_initial_hiding = true
 	is_intro_dropping = false
@@ -55,7 +55,7 @@ func start_tree_drop() -> void:
 	is_initial_hiding = false
 	is_intro_dropping = true
 	is_hiding = false
-	velocity = Vector2(220.0, -520.0) # High parabolic leap out of tree
+	velocity = Vector2(0.0, 0.0) # Vertical drop straight down
 	leaf_particles.restart()
 	GameManager.floating_text_requested.emit("GO!", global_position + Vector2(0, -30), Color(0.5, 1.0, 0.5))
 	AudioManager.play_sfx("jump")
@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 	if is_initial_hiding:
 		velocity = Vector2.ZERO
 		visible = true
-		modulate.a = 0.85 # Semi-transparent inside tree leaves
+		modulate.a = 1.0 # Hidden physically behind foreground tree leaves (z_index)
 		var wants_drop = Input.is_action_just_pressed("jump") or touch_jump
 		if wants_drop:
 			start_tree_drop()
@@ -78,6 +78,7 @@ func _physics_process(delta: float) -> void:
 	_handle_timers(delta)
 	
 	if is_intro_dropping:
+		velocity.x = 0.0 # Straight vertical fall down
 		velocity.y += gravity * delta
 		move_and_slide()
 		if is_on_floor():

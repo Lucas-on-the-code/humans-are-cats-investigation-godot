@@ -86,6 +86,8 @@ size = Vector2(40, 70)
 size = Vector2(120, 80)
 
 [node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
 script = ExtResource("1_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -98,6 +100,8 @@ autoplay = "idle"
 shape = SubResource("RectangleShape2D_body")
 
 [node name="ScanArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ScanArea"]
 position = Vector2(40, 0)
